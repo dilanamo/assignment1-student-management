@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Тәуелсіздік іздеуі · AITU Leaders</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307111c'/%3E%3Cpath fill='%23e2b043' d='M6 6h8v3H9v5H6zm12 0h8v8h-3V9h-5zM6 18h3v5h5v3H6zm17 5v-5h3v8h-8v-3z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #07111c;
+      --navy: #0d2748;
+      --paper: #f6edd8;
+      --cream: #f4e6c6;
+      --gold: #e2b043;
+      --muted: #93a8be;
+      --clay: #8d3b28;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--ink); color: var(--paper); font-family: Manrope, system-ui, sans-serif; }
+    body { display: flex; justify-content: center; padding: 16px 12px 28px; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      min-height: calc(100vh - 44px);
+      display: flex;
+      flex-direction: column;
+      background: var(--navy);
+      border-radius: 28px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 0 0 1px rgb(226 176 67 / 0.45);
+    }
+    .gems { display: flex; justify-content: center; gap: 6px; margin-bottom: 16px; }
+    .gems span { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+    .kicker { margin: 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+    h1 { margin: 14px 0 0; max-width: 13.5rem; font-family: "Cormorant Garamond", Georgia, serif; font-size: 3.35rem; line-height: 0.9; font-weight: 600; }
+    h1 span { display: block; color: var(--gold); }
+    .hero { position: relative; }
+    .ring { position: absolute; top: 4px; right: 0; width: 96px; height: 96px; border: 1px solid rgb(226 176 67 / 0.5); border-radius: 50%; }
+    .ring i { position: absolute; inset: 12px; border: 1px solid rgb(226 176 67 / 0.35); border-radius: 50%; }
+    .ring b { position: absolute; inset: 24px; border: 1px solid rgb(226 176 67 / 0.25); border-radius: 50%; }
+    .ring::before, .ring::after { content: ""; position: absolute; background: rgb(226 176 67 / 0.4); }
+    .ring::before { top: 50%; left: 12px; right: 12px; height: 1px; }
+    .ring::after { left: 50%; top: 12px; bottom: 12px; width: 1px; }
+    .lead { max-width: 17rem; margin: 16px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .cream { margin-top: 18px; background: var(--cream); color: var(--navy); border-radius: 18px; padding: 18px 16px; }
+    .cream h2 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.7rem; font-weight: 600; }
+    label { display: block; margin-top: 14px; font-size: 12px; color: rgb(13 39 72 / 0.7); }
+    input[type="text"] {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 4px;
+      border: 1px solid rgb(13 39 72 / 0.15);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--navy);
+      padding: 0 12px;
+      outline: none;
+    }
+    input:focus { border-color: var(--gold); }
+    .go, .gold {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 16px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--paper);
+      font-weight: 700;
+    }
+    .gold { background: var(--gold); color: var(--navy); }
+    .fine { margin: 12px 0 0; font-size: 12px; line-height: 1.45; color: rgb(13 39 72 / 0.62); }
+    .prize { margin-top: 14px; border: 1px solid rgb(226 176 67 / 0.5); border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+    .prize b { color: var(--gold); font-weight: 700; }
+    .foot { margin-top: auto; display: flex; justify-content: space-between; border-top: 1px solid rgb(255 255 255 / 0.1); padding-top: 12px; font-size: 11px; }
+    .muted { color: var(--muted); }
+    .brand { color: var(--gold); font-weight: 700; letter-spacing: 0.04em; }
+    .err { margin: 8px 0 0; color: var(--clay); font-size: 14px; }
+    .clock { margin: 8px 0 0; color: var(--gold); font-size: 14px; }
+    .scroll {
+      margin-top: 18px;
+      background: var(--cream);
+      color: var(--navy);
+      border-radius: 6px;
+      padding: 28px 16px;
+      box-shadow: inset 0 10px 0 #d7a441, inset 0 -10px 0 #d7a441;
+    }
+    .scroll .num { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 4rem; line-height: 0.85; color: var(--clay); }
+    .scroll h2 { margin: 6px 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; line-height: 1; }
+    .rule { width: 64px; height: 1px; margin: 12px 0; background: var(--gold); }
+    .scroll p { margin: 0; font-size: 14px; line-height: 1.5; }
+    .saved { margin-top: 12px; border: 1px solid rgb(226 176 67 / 0.3); border-radius: 16px; padding: 12px 14px; }
+    .saved strong { display: block; margin-top: 4px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .quiet, .primary {
+      min-height: 44px;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .quiet { border: 1px solid rgb(226 176 67 / 0.55); background: var(--cream); color: var(--navy); }
+    .primary { border: 0; background: var(--gold); color: var(--navy); }
+    .choice { width: 100%; text-align: left; border-radius: 12px; border: 1px solid rgb(13 39 72 / 0.15); background: var(--cream); padding: 12px; }
+    .choice.on { border-color: var(--gold); background: rgb(226 176 67 / 0.18); }
+    .choice small { display: block; margin-top: 8px; color: var(--clay); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 11px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .tile { aspect-ratio: 1; border: 0; border-radius: 8px; background-color: var(--navy); background-repeat: no-repeat; background-size: 300% 300%; padding: 0; }
+    .tile.on { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .order { display: flex; align-items: center; gap: 8px; border: 1px solid rgb(13 39 72 / 0.15); border-radius: 12px; padding: 8px 8px 8px 12px; }
+    .order b { width: 24px; color: var(--clay); font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.4rem; }
+    .order span { flex: 1; font-size: 14px; font-weight: 600; }
+    .icon {
+      width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--navy); font-size: 18px;
+    }
+    .clue { border-radius: 12px; background: rgb(13 39 72 / 0.06); padding: 10px 12px; font-size: 14px; line-height: 1.4; }
+    .clue b { color: var(--clay); margin-right: 6px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .doc { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.55rem; line-height: 1.45; }
+    .slot { margin: 0 4px; border: 0; border-bottom: 2px solid var(--gold); background: transparent; color: var(--clay); font: inherit; font-weight: 700; min-height: 44px; }
+    .blank { display: inline-block; min-width: 64px; border-bottom: 2px solid rgb(226 176 67 / 0.5); text-align: center; color: var(--clay); }
+    .morse { border-radius: 12px; background: var(--navy); color: var(--gold); text-align: center; font-family: ui-monospace, monospace; font-size: 13px; line-height: 1.5; letter-spacing: 0.04em; padding: 12px; }
+    .mark { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .flag { position: relative; width: 64px; height: 40px; border-radius: 6px; background: #00afca; }
+    .flag i { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid var(--gold); border-radius: 50%; }
+    .badge { width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid var(--gold); border-radius: 50%; font-size: 11px; font-weight: 800; }
+    h1.task { max-width: none; font-size: 2.4rem; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main id="app"></main>
+  <!--
+    Ұйымдастырушыға. Бұл жол интерфейсте көрінбейді.
+    QR-кодтар: осы сайттың мекенжайы + ?task=1 … ?task=8
+    Төмендегі SCRIPT_URL орнына Apps Script сілтемесін қойыңыз, /exec деп бітетінін.
+  -->
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxMChRlJDbJNj8ah9sZXWBDD1oHkrHZ5qFP2Izt5D4sXY1FHGoSMiHB-NmXbzh0x1d6/exec";
+
+    const TASKS = [
+      { id: 1, station: "Желтоқсан", title: "Есім мен тағдыр", lead: "1986 жылғы Желтоқсан. Сипаттаманы есіммен сәйкестендір.", blurb: "1986 жылғы желтоқсанда Алматы жастары бейбіт шеруге шықты. Қайрат Рысқұлбеков сәулет-құрылыс институтында оқыды, кейін Халық қаһарманы атанды. Ләззат Асанова музыка училищесінде қобыз үйренген. Ербол Сыпатаев энергетика институтының студенті еді. Сәбира Мұхамеджанова Өскемендегі педагогикалық училищенің студенті болып, шеруді қолдап шыққан." },
+      { id: 2, station: "Рәміздер", title: "Ту, елтаңба, әнұран", lead: "Мемлекеттік рәмізді авторымен қос.", blurb: "1992 жылғы 4 маусымда Ту мен Елтаңба бекітілді. Тудың авторы — Шәкен Ниязбеков. Елтаңбаны Жандарбек Мәлібеков пен Шот-Аман Уәлиханов салған. Қазіргі әнұран «Менің Қазақстаным»: сазы Шәмші Қалдаяқовтікі, алғашқы сөзі Жұмекен Нәжімеденовтікі." },
+      { id: 3, station: "Пазл", title: "16 желтоқсан", lead: "Бөліктерді орнына жылжытып, күнді жина.", blurb: "1991 жылғы 16 желтоқсан — Қазақстанның мемлекеттік тәуелсіздігі жарияланған күн. Биыл еліміз тәуелсіздігінің 35 жылдығын атап өтеді." },
+      { id: 4, station: "Хронология", title: "Оқиғалар реті", lead: "Карточкаларды ертеден кешке қарай қой.", blurb: "Алаш қозғалысы — 1917. Желтоқсан — 1986. Егемендік декларациясы — 1990 жылғы 25 қазан. Семей полигонының жабылуы — 1991 жылғы 29 тамыз. Тәуелсіздік — 1991 жылғы 16 желтоқсан." },
+      { id: 5, station: "Детектив", title: "Белгілер бойынша тап", lead: "Белгілерді оқып, нысанды тап. Қосымша белгі уақытты ұзартады.", blurb: "Семей ядролық полигонында сынақ 1949 жылы басталды. Ол 1991 жылғы 29 тамызда жабылды. Қазақстан ірі ядролық арсеналдан ерікті түрде бас тартты." },
+      { id: 6, station: "Құжат", title: "Құжатты қалпына келтір", lead: "Тәуелсіздік туралы заңның бос жерлерін толтыр.", blurb: "1991 жылғы 16 желтоқсанда Жоғарғы Кеңес «Қазақстан Республикасының мемлекеттік тәуелсіздігі туралы» Конституциялық заң қабылдады." },
+      { id: 7, station: "Шифр", title: "Морзе датасы", lead: "Төмендегі кестені қолданып, жасырылған күнді жаз.", blurb: "Шифр 16.12.1991 — тәуелсіздік жарияланған күнді жасырған." },
+      { id: 8, station: "Шындық / аңыз", title: "Қайсысы рас?", lead: "Әр сөйлемді шындық немесе аңыз деп белгіле.", blurb: "Теңге 1993 жылғы 15 қарашада енді. Қазақстан БҰҰ-ға 1992 жылғы 2 наурызда мүше болды. Егемендік декларациясы тәуелсіздіктен бұрын, 1990 жылғы 25 қазанда қабылданған." }
+    ];
+
+    const POSTER = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+      "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><rect width='900' height='900' fill='#0c2744'/><rect x='36' y='36' width='828' height='828' fill='none' stroke='#c6a15b' stroke-width='6'/><rect x='54' y='54' width='792' height='792' fill='none' stroke='#c6a15b' stroke-width='1.5'/><circle cx='450' cy='250' r='72' fill='none' stroke='#c6a15b' stroke-width='8'/><circle cx='450' cy='250' r='18' fill='#c6a15b'/><path d='M450 160 L462 214 L518 214 L474 246 L492 300 L450 268 L408 300 L426 246 L382 214 L438 214 Z' fill='#c6a15b'/><text x='450' y='470' text-anchor='middle' font-family='Georgia, serif' font-size='180' font-weight='700' fill='#f3efe4'>16</text><text x='450' y='560' text-anchor='middle' font-family='Georgia, sans-serif' font-size='54' letter-spacing='10' fill='#c6a15b'>ЖЕЛТОҚСАН</text><text x='450' y='680' text-anchor='middle' font-family='Georgia, serif' font-size='92' fill='#f3efe4'>1991</text><text x='450' y='770' text-anchor='middle' font-family='Georgia, sans-serif' font-size='28' letter-spacing='8' fill='#8ea0b5'>ТӘУЕЛСІЗДІК</text></svg>"
+    );
+
+    const taskId = Number(new URLSearchParams(location.search).get("task"));
+    const task = TASKS.find((item) => item.id === taskId) || null;
+    const session = { phase: "form", fio: "", group: "", startedAt: 0, attempts: 0, seconds: 0, finishedAt: "", sent: "" };
+    let timer = 0;
+
+    const app = document.getElementById("app");
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function shuffle(list) {
+      const next = list.slice();
+      for (let i = next.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const swap = next[i];
+        next[i] = next[j];
+        next[j] = swap;
+      }
+      return next;
+    }
+
+    function fmt(total) {
+      const minutes = Math.floor(total / 60);
+      const seconds = total % 60;
+      return minutes + ":" + String(seconds).padStart(2, "0");
+    }
+
+    function phone(nodes) {
+      app.replaceChildren();
+      const card = el("div", "card");
+      const gems = el("div", "gems");
+      for (let i = 0; i < 15; i += 1) gems.append(el("span"));
+      card.append(gems);
+      nodes.forEach((node) => card.append(node));
+      const foot = el("footer", "foot");
+      foot.append(el("span", "muted", "Ұйымдастырушы"), el("span", "brand", "AITU Leaders"));
+      card.append(foot);
+      app.append(card);
+    }
+
+    function drawHome() {
+      const hero = el("div", "hero");
+      const title = el("h1");
+      title.append("Тәуелсіздік");
+      title.append(el("span", "", "іздеуі"));
+      const ring = el("div", "ring");
+      ring.append(el("i"), el("b"));
+      hero.append(title, ring);
+      const box = el("section", "cream");
+      box.append(el("h2", "", "QR-кодты сканерле"));
+      box.append(el("p", "fine", "Ойын қабырғадағы кодтан ашылады. Аты-жөн мен топ сол бетте жазылады. Бұл беттен тапсырмаға өту жоқ."));
+      const prize = el("div", "prize");
+      prize.append(el("b", "", "★ "));
+      prize.append("Барлық кодты өз бетімен тапқанға — сыйлық!");
+      phone([
+        el("p", "kicker", "// 16 желтоқсан · тәуелсіздік күні"),
+        hero,
+        el("p", "lead", "Astana IT University. Университеттің әр бұрышында 8 QR-код жасырылған. Барлығын тауып, тарихтың беттерін аш."),
+        box,
+        prize
+      ]);
+    }
+
+    function drawForm() {
+      const form = el("form", "cream");
+      form.append(el("h2", "", "Қатысушы тіркеуі"));
+      form.append(el("p", "fine", task.lead));
+      const nameLabel = el("label", "", "Аты-жөні");
+      nameLabel.htmlFor = "fio";
+      const name = el("input");
+      name.id = "fio";
+      name.type = "text";
+      name.autocomplete = "name";
+      name.placeholder = "Мысалы: Алмас Сейтқали";
+      nameLabel.append(name);
+      const groupLabel = el("label", "", "Топ");
+      groupLabel.htmlFor = "group";
+      const group = el("input");
+      group.id = "group";
+      group.type = "text";
+      group.autocomplete = "off";
+      group.placeholder = "IT-2601";
+      groupLabel.append(group);
+      const error = el("p", "err");
+      error.hidden = true;
+      const button = el("button", "go", "Бастау →");
+      button.type = "submit";
+      form.append(nameLabel, groupLabel, error, button);
+      form.append(el("p", "fine", "Скриншот жарамайды: әр код сіздің аты-жөніңізбен және уақытпен тіркеледі."));
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const fio = name.value.trim().replace(/\s+/g, " ");
+        const team = group.value.trim().toUpperCase();
+        if (fio.length < 5 || !fio.includes(" ") || !/\p{L}/u.test(fio)) {
+          error.hidden = false;
+          error.textContent = "Аты мен тегін жаз. Әр QR-да дәл солай жаз.";
+          return;
+        }
+        if (team.length < 2 || team.length > 16 || !/\d/.test(team)) {
+          error.hidden = false;
+          error.textContent = "Топты жаз, мысалы IT-2601.";
+          return;
+        }
+        session.fio = fio;
+        session.group = team;
+        session.phase = "play";
+        session.startedAt = Date.now();
+        session.attempts = 0;
+        drawPlay();
+        timer = window.setInterval(() => {
+          const clock = document.getElementById("clock");
+          if (clock) clock.textContent = fmt(Math.floor((Date.now() - session.startedAt) / 1000));
+        }, 1000);
+      });
+      const title = el("h1", "task", task.title);
+      phone([
+        el("p", "kicker", "// " + String(task.id).padStart(2, "0") + " / 08 · " + task.station),
+        title,
+        form
+      ]);
+    }
+
+    function miss() {
+      session.attempts += 1;
+    }
+
+    async function finish() {
+      window.clearInterval(timer);
+      session.seconds = Math.max(1, Math.floor((Date.now() - session.startedAt) / 1000));
+      session.finishedAt = new Date().toISOString();
+      session.phase = "done";
+      session.sent = "sending";
+      drawReceipt();
+      session.sent = await sendResult();
+      const line = document.getElementById("sent");
+      if (line) line.textContent = sentText();
+    }
+
+    function sentText() {
+      if (session.sent === "sent") return "Жауап кестеге жіберілді.";
+      if (session.sent === "url-missing") return "SCRIPT_URL әлі қойылмаған. Ұйымдастырушыға айт.";
+      if (session.sent === "error") return "Кестеге жіберілмеді. Интернетті тексеріп, ойынды қайта аш.";
+      return "Жіберіліп жатыр…";
+    }
+
+    async function sendResult() {
+      if (!/^https:\/\/script\.google\.com\//.test(SCRIPT_URL)) return "url-missing";
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            fio: session.fio,
+            group: session.group,
+            task: String(task.id),
+            title: task.title,
+            seconds: session.seconds,
+            attempts: session.attempts,
+            startedAt: new Date(session.startedAt).toISOString(),
+            finishedAt: session.finishedAt
+          })
+        });
+        return "sent";
+      } catch (err) {
+        return "error";
+      }
+    }
+
+    function drawPlay() {
+      const stage = el("section", "cream");
+      stage.append(el("p", "fine", task.lead));
+      mountGame(stage);
+      const title = el("h1", "task", task.title);
+      const clock = el("p", "clock", "0:00");
+      clock.id = "clock";
+      phone([
+        el("p", "kicker", "// " + String(task.id).padStart(2, "0") + " / 08 · " + task.station),
+        title,
+        clock,
+        stage
+      ]);
+    }
+
+    function drawReceipt() {
+      const when = new Date(session.finishedAt);
+      const clock = when.toLocaleTimeString("kk-KZ", { hour: "2-digit", minute: "2-digit" });
+      const scroll = el("article", "scroll");
+      scroll.append(el("p", "num", String(task.id).padStart(2, "0")));
+      scroll.append(el("h2", "", task.title));
+      scroll.append(el("div", "rule"));
+      scroll.append(el("p", "", task.blurb));
+      const saved = el("div", "saved");
+      saved.append(el("p", "kicker", "Тіркелді"));
+      saved.append(el("strong", "", session.fio));
+      saved.append(el("p", "muted", session.group + " · " + fmt(session.seconds) + " · " + clock + " · қате " + session.attempts));
+      const sent = el("p", "fine", sentText());
+      sent.id = "sent";
+      saved.append(sent);
+      const next = el("p", "gold", "Келесі кодты іздеу →");
+      next.style.textAlign = "center";
+      next.style.display = "grid";
+      next.style.placeItems = "center";
+      phone([
+        el("p", "kicker", "// " + String(task.id).padStart(2, "0") + " / 08 · " + task.station),
+        scroll,
+        saved,
+        next
+      ]);
+    }
+
+    function mountGame(stage) {
+      if (task.id === 1) return matchGame(stage, [
+        ["Алматы сәулет-құрылыс институтының студенті. Кейін Халық қаһарманы атанды.", "Қайрат Рысқұлбеков"],
+        ["Чайковский атындағы музыка училищесінде қобыз үйренген.", "Ләззат Асанова"],
+        ["Энергетика институтының 2-курс студенті. Жарақатынан ауруханада көз жұмды.", "Ербол Сыпатаев"],
+        ["Өскемендегі педагогикалық училищенің студенті. Алматыдағы шеруді қолдап алаңға шыққан.", "Сәбира Мұхамеджанова"]
+      ]);
+      if (task.id === 2) return symbolsGame(stage);
+      if (task.id === 3) return puzzleGame(stage);
+      if (task.id === 4) return orderGame(stage);
+      if (task.id === 5) return detectiveGame(stage);
+      if (task.id === 6) return documentGame(stage);
+      if (task.id === 7) return cipherGame(stage);
+      return mythGame(stage);
+    }
+
+    function matchGame(stage, pairs) {
+      const answers = shuffle(pairs.map((pair) => pair[1]));
+      const links = {};
+      let picked = 0;
+      const prompts = el("div", "stack");
+      const bank = el("div", "row");
+      const note = el("p", "err");
+      note.hidden = true;
+      const check = el("button", "primary", "Тексеру");
+      check.type = "button";
+      check.disabled = true;
+
+      function paint() {
+        prompts.replaceChildren();
+        pairs.forEach((pair, index) => {
+          const button = el("button", "choice" + (picked === index ? " on" : ""));
+          button.type = "button";
+          if (typeof pair[0] === "string") button.append(el("div", "", pair[0]));
+          else button.append(pair[0]);
+          button.append(el("small", "", links[index] || "Есімді таңда"));
+          button.addEventListener("click", () => { picked = index; paint(); });
+          prompts.append(button);
+        });
+        bank.replaceChildren();
+        const used = new Set(Object.values(links));
+        answers.forEach((answer) => {
+          const button = el("button", "quiet", answer);
+          button.type = "button";
+          if (used.has(answer)) button.style.opacity = "0.45";
+          button.addEventListener("click", () => {
+            Object.keys(links).forEach((key) => { if (links[key] === answer) delete links[key]; });
+            links[picked] = answer;
+            note.hidden = true;
+            const next = pairs.findIndex((_, index) => index !== picked && !links[index]);
+            if (next !== -1) picked = next;
+            check.disabled = Object.keys(links).length < pairs.length;
+            paint();
+          });
+          bank.append(button);
+        });
+      }
+
+      check.addEventListener("click", () => {
+        const ok = pairs.every((pair, index) => links[index] === pair[1]);
+        if (ok) finish();
+        else { miss(); note.hidden = false; note.textContent = "Әлі дәл емес. Тағы бір рет қара."; }
+      });
+      stage.append(prompts, bank, note, check);
+      paint();
+    }
+
+    function symbolsGame(stage) {
+      const flag = el("span", "mark");
+      const cloth = el("span", "flag");
+      cloth.append(el("i"));
+      flag.append(cloth, document.createTextNode("Ту"));
+      const emblem = el("span", "mark");
+      emblem.append(el("span", "badge", "32"), document.createTextNode("Елтаңба"));
+      const anthem = el("span", "mark");
+      anthem.append(el("span", "badge", "♪"), document.createTextNode("Әнұранның сазы"));
+      matchGame(stage, [
+        [flag, "Шәкен Ниязбеков"],
+        [emblem, "Мәлібеков және Уәлиханов"],
+        [anthem, "Шәмші Қалдаяқов"]
+      ]);
+    }
+
+    function puzzleGame(stage) {
+      let tiles = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+      if (tiles.every((id, index) => id === index)) tiles = [1, 0, 2, 3, 4, 5, 6, 7, 8];
+      let selected = null;
+      const positions = ["0% 0%", "50% 0%", "100% 0%", "0% 50%", "50% 50%", "100% 50%", "0% 100%", "50% 100%", "100% 100%"];
+      const grid = el("div", "grid3");
+      stage.append(el("p", "fine", "Екі бөлікті кезекпен бас: олар орын ауыстырады."), grid);
+      function paint() {
+        grid.replaceChildren();
+        tiles.forEach((id, index) => {
+          const button = el("button", "tile" + (selected === index ? " on" : ""));
+          button.type = "button";
+          button.style.backgroundImage = "url(\"" + POSTER + "\")";
+          button.style.backgroundPosition = positions[id];
+          button.setAttribute("aria-label", "Бөлік " + (index + 1));
+          button.addEventListener("click", () => {
+            if (selected === null) { selected = index; paint(); return; }
+            if (selected === index) { selected = null; paint(); return; }
+            const swap = tiles[selected];
+            tiles[selected] = tiles[index];
+            tiles[index] = swap;
+            selected = null;
+            paint();
+            if (tiles.every((piece, place) => piece === place)) finish();
+          });
+          grid.append(button);
+        });
+      }
+      paint();
+    }
+
+    function orderGame(stage) {
+      const order = [
+        ["alash", "Алаш қозғалысы"],
+        ["zheltoqsan", "Желтоқсан оқиғасы"],
+        ["sovereign", "Егемендік декларациясы"],
+        ["semey", "Семей полигонын жабу"],
+        ["independence", "Тәуелсіздікті жариялау"]
+      ];
+      let items = shuffle(order);
+      if (items.every((item, index) => item[0] === order[index][0])) items = [order[1], order[0]].concat(order.slice(2));
+      const list = el("div", "stack");
+      const note = el("p", "err");
+      note.hidden = true;
+      const check = el("button", "primary", "Тексеру");
+      check.type = "button";
+      function move(index, dir) {
+        const target = index + dir;
+        if (target < 0 || target >= items.length) return;
+        const swap = items[index];
+        items[index] = items[target];
+        items[target] = swap;
+        note.hidden = true;
+        paint();
+      }
+      function paint() {
+        list.replaceChildren();
+        items.forEach((item, index) => {
+          const row = el("div", "order");
+          row.append(el("b", "", String(index + 1)), el("span", "", item[1]));
+          const up = el("button", "icon", "↑");
+          const down = el("button", "icon", "↓");
+          up.type = "button";
+          down.type = "button";
+          up.setAttribute("aria-label", "Жоғары");
+          down.setAttribute("aria-label", "Төмен");
+          up.addEventListener("click", () => move(index, -1));
+          down.addEventListener("click", () => move(index, 1));
+          row.append(up, down);
+          list.append(row);
+        });
+      }
+      check.addEventListener("click", () => {
+        if (items.every((item, index) => item[0] === order[index][0])) finish();
+        else { miss(); note.hidden = false; note.textContent = "Реті басқа. Ең ерте оқиға жоғарыда тұруы керек."; }
+      });
+      stage.append(list, note, check);
+      paint();
+    }
+
+    function detectiveGame(stage) {
+      const clues = [
+        "1949 жылғы 29 тамызда осы жерде алғашқы сынақ жасалды.",
+        "Сынақтар қырық жылдан астам жүрді.",
+        "1991 жылғы 29 тамызда ол жабылды.",
+        "Осы шешімнен кейін Қазақстан ядролық арсеналдан бас тарту жолына түсті."
+      ];
+      const names = ["Семей полигоны", "Байқоңыр", "Азғыр", "Сарышаған"];
+      let shown = 1;
+      const list = el("div", "stack");
+      const more = el("button", "quiet", "Келесі белгі");
+      more.type = "button";
+      const note = el("p", "err");
+      note.hidden = true;
+      const grid = el("div", "grid2");
+      function paint() {
+        list.replaceChildren();
+        clues.slice(0, shown).forEach((clue, index) => {
+          const row = el("div", "clue");
+          row.append(el("b", "", (index + 1) + "."), document.createTextNode(clue));
+          list.append(row);
+        });
+        more.hidden = shown >= clues.length;
+      }
+      more.addEventListener("click", () => { shown += 1; paint(); });
+      names.forEach((name) => {
+        const button = el("button", "quiet", name);
+        button.type = "button";
+        button.addEventListener("click", () => {
+          if (name === "Семей полигоны") finish();
+          else { miss(); note.hidden = false; note.textContent = "Бұл емес. Келесі белгіні аш немесе басқа жауапты таңда."; }
+        });
+        grid.append(button);
+      });
+      stage.append(list, more, grid, note);
+      paint();
+    }
+
+    function documentGame(stage) {
+      const blanks = ["1991", "16", "тәуелсіздігі"];
+      const words = shuffle(["1990", "1991", "16", "25", "егемендігі", "тәуелсіздігі"]);
+      const slots = ["", "", ""];
+      const line = el("div", "doc");
+      const bank = el("div", "row");
+      const note = el("p", "err");
+      note.hidden = true;
+      const check = el("button", "primary", "Тексеру");
+      check.type = "button";
+      check.disabled = true;
+      function put(word) {
+        const index = slots.findIndex((slot) => slot === "");
+        if (index === -1) return;
+        slots[index] = word;
+        note.hidden = true;
+        check.disabled = slots.some((slot) => !slot);
+        paint();
+      }
+      function clearSlot(index) {
+        slots[index] = "";
+        check.disabled = true;
+        paint();
+      }
+      function paint() {
+        line.replaceChildren();
+        line.append(slot(0), document.createTextNode(" жылғы "), slot(1), document.createTextNode(" желтоқсанда мемлекеттік "), slot(2), document.createTextNode(" туралы Конституциялық заң қабылданды."));
+        bank.replaceChildren();
+        const used = new Set(slots.filter(Boolean));
+        words.forEach((word) => {
+          const button = el("button", "quiet", word);
+          button.type = "button";
+          button.disabled = used.has(word);
+          button.addEventListener("click", () => put(word));
+          bank.append(button);
+        });
+      }
+      function slot(index) {
+        if (!slots[index]) return el("span", "blank", "____");
+        const button = el("button", "slot", slots[index]);
+        button.type = "button";
+        button.addEventListener("click", () => clearSlot(index));
+        return button;
+      }
+      check.addEventListener("click", () => {
+        if (slots.every((slot, index) => slot === blanks[index])) finish();
+        else { miss(); note.hidden = false; note.textContent = "Бос орындар басқаша толтырылады."; }
+      });
+      stage.append(line, bank, note, check);
+      paint();
+    }
+
+    function cipherGame(stage) {
+      const input = el("input");
+      input.type = "text";
+      input.inputMode = "numeric";
+      input.placeholder = "Күн.ай.жыл";
+      const note = el("p", "err");
+      note.hidden = true;
+      const check = el("button", "primary", "Ашу");
+      check.type = "button";
+      check.addEventListener("click", () => {
+        if (input.value.replace(/\D/g, "") === "16121991") finish();
+        else { miss(); note.hidden = false; note.textContent = "Дата басқа. Әр топ — бір цифр."; }
+      });
+      stage.append(
+        el("p", "morse", ".----  -....  .----  ..---  .----  ----.  ----.  .----"),
+        el("p", "fine", "1 .---- · 2 ..--- · 3 ...-- · 4 ....- · 5 ..... · 6 -.... · 7 --... · 8 ---.. · 9 ----. · 0 -----"),
+        input,
+        note,
+        check
+      );
+    }
+
+    function mythGame(stage) {
+      const claims = [
+        ["Тәуелсіздік 1991 жылғы 16 желтоқсанда жарияланды.", true, "Иә. Бұл — Тәуелсіздік күні."],
+        ["Семей полигоны 1995 жылы жабылды.", false, "Жоқ. Полигон 1991 жылғы 29 тамызда жабылды."],
+        ["Қазақстан БҰҰ-ға 1992 жылғы 2 наурызда мүше болды.", true, "Иә. Сол күні Қазақстан БҰҰ-ға қабылданды."],
+        ["Теңге 1991 жылы енгізілді.", false, "Жоқ. Теңге 1993 жылғы 15 қарашада енді."],
+        ["Ту мен Елтаңба 1992 жылғы 4 маусымда бекітілді.", true, "Иә. Екі рәміз де сол күні қабылданды."],
+        ["Егемендік декларациясы тәуелсіздіктен кейін шықты.", false, "Жоқ. Декларация 1990 жылғы 25 қазанда, тәуелсіздіктен бұрын қабылданды."]
+      ];
+      let index = 0;
+      let why = "";
+      let needFix = false;
+      let locked = false;
+      const count = el("p", "kicker");
+      const text = el("p", "doc");
+      const because = el("p", "fine");
+      const hint = el("p", "err", "Дұрыс жағын басып, әрі қарай өт.");
+      const myth = el("button", "quiet", "Аңыз");
+      const truth = el("button", "primary", "Шындық");
+      myth.type = "button";
+      truth.type = "button";
+      const actions = el("div", "grid2");
+      actions.append(myth, truth);
+      function paint() {
+        count.textContent = (index + 1) + " / " + claims.length;
+        text.textContent = claims[index][0];
+        because.hidden = !why;
+        because.textContent = why;
+        hint.hidden = !needFix;
+      }
+      function answer(value) {
+        if (locked) return;
+        const claim = claims[index];
+        if (needFix) {
+          if (value === claim[1]) advance();
+          return;
+        }
+        why = claim[2];
+        if (value === claim[1]) advance();
+        else { miss(); needFix = true; paint(); }
+      }
+      function advance() {
+        locked = true;
+        window.setTimeout(() => {
+          why = "";
+          needFix = false;
+          locked = false;
+          if (index + 1 >= claims.length) finish();
+          else { index += 1; paint(); }
+        }, 700);
+      }
+      myth.addEventListener("click", () => answer(false));
+      truth.addEventListener("click", () => answer(true));
+      stage.append(count, text, because, actions, hint);
+      paint();
+    }
+
+    if (task) drawForm();
+    else drawHome();
+  </script>
+</body>
+</html>
